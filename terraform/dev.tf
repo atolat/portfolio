@@ -2,20 +2,12 @@
 # Dev preview — dev.cachemeifyoucan.dev
 #
 # Isolated preview of the dev branch: separate CloudFront
-# distribution, separate OAC, separate certificate. Content is
+# distribution and certificate, using the existing OAC. Content is
 # served from the "dev/" prefix of the same site bucket, so the
 # production root prefix and its distribution are untouched.
 #
-# The Route53 alias record is gated behind var.create_dev_dns so
-# the hostname is only pointed at the endpoint after it is
-# verified live on the distribution's own domain.
+# The Route 53 alias points only at the verified dev distribution.
 # ────────────────────────────────────────────────────────────────
-
-variable "create_dev_dns" {
-  description = "Create the dev.cachemeifyoucan.dev alias record once the dev distribution is verified"
-  type        = bool
-  default     = false
-}
 
 # ── Origin Access ──
 #
@@ -75,7 +67,7 @@ resource "aws_cloudfront_distribution" "dev" {
   origin {
     domain_name              = aws_s3_bucket.site.bucket_regional_domain_name
     origin_id                = "s3-site-dev"
-    origin_path              = "dev"
+    origin_path              = "/dev"
     origin_access_control_id = data.aws_cloudfront_origin_access_control.site.id
   }
 
@@ -111,10 +103,8 @@ resource "aws_cloudfront_distribution" "dev" {
   }
 }
 
-# ── DNS alias (created only after the dev endpoint is verified) ──
-
+# ── DNS alias ──
 resource "aws_route53_record" "dev" {
-  count   = var.create_dev_dns ? 1 : 0
   zone_id = aws_route53_zone.main.zone_id
   name    = "dev.${var.domain}"
   type    = "A"

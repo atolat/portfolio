@@ -1442,8 +1442,8 @@ async function runTrace() {
     pop = 'SFO53-C1'; cacheStatus = 'HIT'; isHit = true; latency = '14ms'; age = '247';
   }
 
-  // Report stats and get totals
-  try {
+  // Keep preview traces out of the production counters.
+  if (window.location.hostname === 'cachemeifyoucan.dev' && window.location.pathname === '/') try {
     const sr = await fetch(STATS_API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
