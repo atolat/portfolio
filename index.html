@@ -759,7 +759,7 @@ nav, main { position: relative; z-index: 1; }
   <section class="hero">
     <h1 class="reveal">Arpan Tolat</h1>
     <p class="subtitle reveal">
-      Engineering @ Salesforce
+      Build Infrastructure @ Salesforce &middot; San Francisco, CA
     </p>
     <div class="hero-links reveal">
       <a href="https://github.com/atolat" target="_blank" rel="noopener">github &#8599;</a>
@@ -776,10 +776,10 @@ nav, main { position: relative; z-index: 1; }
       <span class="section-line"></span>
     </div>
     <p class="about-text reveal">
-      I build the systems behind Tableau's builds at Salesforce: remote caches so
-      we don't rebuild the same thing twice, tooling to control access to build
-      artifacts and sign releases, and whatever broke the build at 3am. Outside of
-      work, I tinker with dev tooling and Vedic astrology — sometimes both at once.
+      I work on build infrastructure at Salesforce: remote caches so we don't
+      build the same thing twice, tools to control access to build artifacts and
+      sign releases, and whatever broke the build at 3am. Outside of work, I
+      tinker with dev tooling and Vedic astrology — sometimes both at once.
     </p>
   </section>
 
@@ -799,9 +799,9 @@ nav, main { position: relative; z-index: 1; }
           <span class="exp-date">Aug 2024 — Present</span>
         </div>
         <ul class="exp-highlights">
-          <li>Build platform for Tableau's cloud and on-prem products — Bazel, Gradle, TeamCity, Artifactory</li>
-          <li>Auth &amp; access control for remote artifact stores using OIDC federation, IAM roles, and SSO</li>
-          <li>Infrastructure as Code for build environments — Terraform modules, Go tooling, EKS clusters</li>
+          <li>Build platform for cloud and on-premises releases</li>
+          <li>Authentication and access controls for build artifacts</li>
+          <li>Automated provisioning of build environments</li>
         </ul>
       </div>
 
@@ -814,10 +814,10 @@ nav, main { position: relative; z-index: 1; }
           <span class="exp-date">Nov 2021 — Aug 2024</span>
         </div>
         <ul class="exp-highlights">
-          <li>Designed a multi-level distributed cache layer in AWS for Bazel and Gradle remote execution</li>
-          <li>Built a unified auth service — LDAP, IAM, MFA — replacing fragmented per-team auth subsystems</li>
+          <li>Designed a distributed cache so builds running on different machines could reuse outputs</li>
+          <li>Built an authentication service to replace separate systems maintained by each team</li>
           <li>Threat modeling and security assessments for CI/CD pipelines and binary repositories</li>
-          <li>Migrated legacy on-prem services to AWS — rearchitected for multi-AZ redundancy</li>
+          <li>Moved on-premises services to the cloud and redesigned them to run across availability zones</li>
         </ul>
       </div>
 
@@ -830,10 +830,10 @@ nav, main { position: relative; z-index: 1; }
           <span class="exp-date">Nov 2018 — Nov 2021</span>
         </div>
         <ul class="exp-highlights">
-          <li>Oracle → Postgres migration on GCP — Python, Jenkins, Ansible automation across 500+ customer accounts</li>
-          <li>Replaced JGroups with Kafka for container-based deployments, enabling stream processing workloads</li>
-          <li>Built log analysis and exception tracking with Elasticsearch, Logstash &amp; Kibana</li>
-          <li>Full-stack groupBy/aggregation engine — Java REST backend consumed by reusable Angular components</li>
+          <li>Automated a database migration across 500+ customer accounts</li>
+          <li>Reworked messaging for containerized deployments to support stream processing</li>
+          <li>Built tools for log analysis and exception tracking</li>
+          <li>Built a data grouping and aggregation API with reusable UI components</li>
         </ul>
       </div>
 
@@ -847,7 +847,7 @@ nav, main { position: relative; z-index: 1; }
         </div>
         <ul class="exp-highlights">
           <li>Access log and stack trace analysis tooling, REST API data grouping/aggregation</li>
-          <li>AngularJS → Angular 5+ migration, SystemJS build pipeline with Gulp</li>
+          <li>Migrated a web application to a newer framework and updated its build pipeline</li>
         </ul>
       </div>
 
@@ -869,10 +869,10 @@ nav, main { position: relative; z-index: 1; }
             <a href="https://github.com/atolat/open-cache" target="_blank" rel="noopener">source &#8599;</a>
           </div>
         </div>
-        <p class="project-desc">S3-primary remote build cache for Bazel. Implements the Bazel Remote Execution API with S3 as the backing store — a self-hosted, cost-effective alternative to managed cache services. Deployed on Kubernetes with Helm, TLS via ACM, and NLB integration.</p>
+        <p class="project-desc">A self-hosted remote cache that lets Bazel builds share outputs through object storage.</p>
         <div class="project-stack">
           <span class="tag">Go</span>
-          <span class="tag">AWS S3</span>
+          <span class="tag">Object storage</span>
           <span class="tag">Kubernetes</span>
           <span class="tag">Helm</span>
           <span class="tag">Docker</span>
@@ -889,7 +889,7 @@ nav, main { position: relative; z-index: 1; }
         <p class="project-desc">Context budget and rot monitor for AI coding agents. Visibility into LLM context window consumption.</p>
         <div class="project-stack">
           <span class="tag">Go</span>
-          <span class="tag">Claude Code Hooks</span>
+          <span class="tag">Agent hooks</span>
           <span class="tag">CLI</span>
         </div>
       </div>
